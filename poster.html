@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BioRoxion — AI-Powered Smart Healthcare Platform</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+
+  :root{
+    --green-deep:#0c5132;
+    --green-mid:#159a5c;
+    --green-bright:#22c87f;
+    --teal-glow:#5ee6b8;
+    --navy:#0b1f3a;
+    --paper:#f4f8f5;
+    --ink:#0d1b14;
+    --muted:#5b6f64;
+    --line:#d6e7dd;
+    --gold:#f0b429;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    width:1240px;
+  }
+
+  .poster{
+    position:relative;
+    width:1240px;
+    background:
+      radial-gradient(circle at 92% 4%, rgba(34,200,127,0.10), transparent 38%),
+      radial-gradient(circle at 4% 96%, rgba(34,200,127,0.08), transparent 35%),
+      var(--paper);
+    overflow:hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:56px 64px 70px;
+    background:
+      linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 55%, #0e7a4a 100%);
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+    background-size:26px 26px;
+    opacity:0.5;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-140px; top:-160px;
+    width:480px; height:480px;
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:50%;
+  }
+  .hero-top{
+    position:relative; z-index:2;
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .brand{
+    display:flex; align-items:center; gap:16px;
+  }
+  .brand-mark{
+    height:58px;
+    border-radius:12px;
+    background:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.18);
+    padding:8px 14px;
+  }
+  .brand-mark img{height:100%;width:auto;object-fit:contain;display:block;}
+  .brand-text .name{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:38px;
+    letter-spacing:0.5px;
+    line-height:1;
+  }
+  .brand-text .name span{color:var(--teal-glow);}
+  .brand-text .tag{
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.78);
+    margin-top:6px;
+    font-weight:600;
+  }
+  .badge-row{
+    display:flex; gap:10px;
+  }
+  .badge{
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:30px;
+    padding:8px 16px;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; gap:7px;
+    white-space:nowrap;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--teal-glow);}
+
+  .hero-main{
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    margin-top:48px;
+    align-items:center;
+  }
+  .hero-headline{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:54px;
+    line-height:1.08;
+    letter-spacing:-0.5px;
+  }
+  .hero-headline .accent{color:var(--gold);}
+  .hero-sub{
+    margin-top:18px;
+    font-size:17px;
+    line-height:1.65;
+    color:rgba(255,255,255,0.88);
+    max-width:520px;
+    font-weight:400;
+  }
+  .hero-pills{
+    margin-top:26px;
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .pill{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:10px;
+    padding:9px 14px;
+    font-size:12.5px;
+    font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pill svg{width:15px;height:15px;flex-shrink:0;}
+
+  /* Phone mock */
+  .phone-wrap{
+    display:flex; justify-content:center; align-items:center;
+    position:relative;
+  }
+  .phone{
+    width:240px;
+    background:var(--navy);
+    border-radius:36px;
+    padding:14px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06);
+    position:relative;
+    z-index:2;
+  }
+  .phone-screen{
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    color:var(--ink);
+  }
+  .phone-status{
+    display:flex; justify-content:space-between;
+    font-size:10px; font-weight:700;
+    padding:10px 16px 4px;
+    color:var(--muted);
+  }
+  .phone-head{
+    display:flex; align-items:center; gap:8px;
+    padding:6px 14px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .phone-head .mini-logo{
+    width:26px;height:26px;border-radius:8px;
+    background:linear-gradient(135deg,var(--green-mid),var(--green-deep));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .phone-head .mini-logo svg{width:16px;height:16px;}
+  .phone-head .name{font-family:'Sora',sans-serif;font-weight:800;font-size:13px;}
+  .phone-card{
+    margin:12px;
+    background:linear-gradient(135deg,var(--green-mid),var(--green-deep));
+    border-radius:16px;
+    padding:14px;
+    color:#fff;
+  }
+  .phone-card .label{font-size:9px;letter-spacing:1.5px;opacity:0.8;text-transform:uppercase;font-weight:700;}
+  .phone-card .title{font-family:'Sora',sans-serif;font-weight:700;font-size:14px;margin:4px 0 8px;}
+  .phone-card .btn{
+    background:#fff;color:var(--green-deep);
+    font-size:11px;font-weight:700;
+    padding:6px 14px;border-radius:8px;display:inline-block;
+  }
+  .grid2{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:8px; margin:0 12px 12px;
+  }
+  .tile{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:9px;
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .tile svg{width:18px;height:18px;}
+  .tile .t{font-size:10px;font-weight:700;}
+  .tile .s{font-size:8.5px;color:var(--muted);}
+  .vitals{
+    margin:0 12px 14px;
+    background:var(--navy);
+    border-radius:12px;
+    padding:10px 12px;
+    display:flex; justify-content:space-between;
+    color:#fff;
+  }
+  .vitals .v{text-align:center;}
+  .vitals .v b{font-family:'Sora',sans-serif;font-size:13px; display:block;}
+  .vitals .v span{font-size:8px; color:var(--teal-glow); letter-spacing:1px;}
+  .navbar{
+    display:flex; justify-content:space-around;
+    padding:9px 0 12px;
+    border-top:1px solid var(--line);
+  }
+  .navbar div{
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    font-size:7.5px; color:var(--muted); font-weight:700;
+  }
+  .navbar svg{width:15px;height:15px;}
+  .navbar .sos{
+    background:#e0473e; color:#fff; border-radius:50%;
+    width:30px;height:30px; display:flex; align-items:center; justify-content:center;
+    margin-top:-12px; box-shadow:0 4px 10px rgba(224,71,62,0.5);
+    font-size:8px; font-weight:800;
+  }
+
+  .phone-decor{
+    position:absolute;
+    width:340px; height:340px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(94,230,184,0.35), transparent 70%);
+    z-index:1;
+  }
+
+  /* Quote bar */
+  .quote-bar{
+    position:relative; z-index:2;
+    margin-top:44px;
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:14px;
+    padding:18px 28px;
+    font-family:'Sora',sans-serif;
+    font-weight:600;
+    font-size:17px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .quote-bar .mark{
+    font-size:40px; color:var(--gold); font-family:Georgia, serif; line-height:1;
+  }
+
+  /* ===== FEATURES ===== */
+  .features-section{
+    padding:54px 64px 20px;
+  }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:30px;
+  }
+  .section-head .eyebrow{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--green-mid); font-weight:700;
+  }
+  .section-head h2{
+    font-family:'Sora',sans-serif; font-weight:800; font-size:34px;
+    margin-top:6px; color:var(--ink);
+  }
+  .section-head .count{
+    text-align:right; color:var(--muted); font-size:13px; font-weight:600;
+    max-width:280px;
+  }
+
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:18px;
+  }
+  .feature-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 18px;
+    position:relative;
+    transition:none;
+  }
+  .feature-card .num{
+    position:absolute; top:18px; right:18px;
+    font-family:'Sora',sans-serif; font-weight:800;
+    font-size:13px; color:var(--line);
+  }
+  .feature-card .icon{
+    width:46px;height:46px; border-radius:13px;
+    background:linear-gradient(135deg, #e7f8ef, #d4f0e2);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+  }
+  .feature-card .icon svg{width:24px;height:24px; stroke:var(--green-deep);}
+  .feature-card h3{
+    font-family:'Sora',sans-serif; font-size:16px; font-weight:700;
+    margin-bottom:8px; line-height:1.25; min-height:40px;
+  }
+  .feature-card ul{
+    list-style:none; margin-bottom:12px;
+  }
+  .feature-card ul li{
+    font-size:12px; color:var(--muted);
+    padding-left:16px; position:relative;
+    line-height:1.55; margin-bottom:2px;
+  }
+  .feature-card ul li::before{
+    content:"";
+    position:absolute; left:0; top:8px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--green-bright);
+  }
+  .feature-card .why{
+    border-top:1px dashed var(--line);
+    padding-top:10px; margin-top:auto;
+    font-size:11.5px; line-height:1.55;
+    color:var(--green-deep); font-weight:500;
+  }
+  .feature-card .why b{
+    display:block; font-family:'Sora',sans-serif;
+    font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--green-mid); margin-bottom:4px; font-weight:800;
+  }
+  .feature-card{display:flex; flex-direction:column;}
+
+  /* ===== TECH / IMPACT STRIP ===== */
+  .strip{
+    margin:48px 64px 0;
+    background:var(--navy);
+    border-radius:22px;
+    padding:34px 40px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .strip::before{
+    content:"";
+    position:absolute; right:-80px; bottom:-100px;
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle, rgba(34,200,127,0.18), transparent 70%);
+  }
+  .strip-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:48px;
+    position:relative; z-index:2;
+  }
+  .strip h4{
+    font-family:'Sora',sans-serif; font-size:13px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--teal-glow); margin-bottom:18px; font-weight:700;
+  }
+  .tech-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  .tech-item{
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .tech-item svg{width:22px;height:22px; stroke:var(--teal-glow);}
+  .tech-item .t{font-size:12.5px; font-weight:700; font-family:'Sora',sans-serif;}
+  .tech-item .s{font-size:11px; color:rgba(255,255,255,0.6); line-height:1.4;}
+
+  .impact-list{display:flex; flex-direction:column; gap:11px;}
+  .impact-item{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:12.5px; color:rgba(255,255,255,0.88); line-height:1.5;
+  }
+  .impact-item svg{width:17px;height:17px; flex-shrink:0; margin-top:1px; stroke:var(--green-bright);}
+
+  .stat-row{
+    display:flex; gap:34px; margin-top:22px;
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:20px;
+  }
+  .stat-row .stat b{
+    font-family:'Sora',sans-serif; font-size:26px; display:block; color:var(--teal-glow);
+  }
+  .stat-row .stat span{font-size:11px; color:rgba(255,255,255,0.65);}
+
+  /* ===== FOOTER ===== */
+  .footer{
+    padding:40px 64px 50px;
+    display:flex; justify-content:space-between; align-items:center;
+    gap:40px;
+  }
+  .footer-left h3{
+    font-family:'Sora',sans-serif; font-weight:800; font-size:24px;
+    margin-bottom:8px;
+  }
+  .footer-left p{font-size:13.5px; color:var(--muted); max-width:480px; line-height:1.6;}
+  .footer-right{
+    display:flex; align-items:center; gap:22px;
+  }
+  .qr{
+    width:96px; height:96px;
+    border:1px solid var(--line); border-radius:12px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .qr img{width:100%;height:100%;object-fit:contain;}
+  .footer-cta{
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .footer-cta .btn-primary{
+    background:linear-gradient(135deg,var(--green-mid),var(--green-deep));
+    color:#fff; font-family:'Sora',sans-serif; font-weight:700;
+    font-size:13px; padding:12px 22px; border-radius:10px;
+    display:flex; align-items:center; gap:8px;
+    box-shadow:0 8px 20px rgba(21,154,92,0.3);
+  }
+  .footer-cta .meta{font-size:11px; color:var(--muted);}
+  .tagline-strip{
+    margin-top:0; padding:16px 64px 36px;
+    text-align:center;
+    font-family:'Sora',sans-serif; font-weight:700; font-size:14px;
+    letter-spacing:2px; text-transform:uppercase;
+    color:var(--green-deep);
+  }
+  .tagline-strip span{color:var(--muted); font-weight:600;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="assets/logo.png" alt="BioRoxion logo">
+        </div>
+        <div class="brand-text">
+          <div class="tag" style="font-size:14px;letter-spacing:3px;margin-top:0;">Smart Health · Stronger Communities</div>
+        </div>
+      </div>
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>AI Powered</div>
+        <div class="badge"><span class="dot"></span>IoT Connected</div>
+        <div class="badge"><span class="dot"></span>24/7 Support</div>
+        <div class="badge"><span class="dot"></span>64 Districts</div>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div>
+        <div class="hero-headline">
+          Healthcare that reaches<br>every <span class="accent">corner</span> of<br>Bangladesh.
+        </div>
+        <div class="hero-sub">
+          One AI-powered platform for symptom analysis, real-time vital monitoring, doctor &amp; hospital discovery, ambulance access, and one-tap SOS — built for urban clinics and remote villages alike.
+        </div>
+        <div class="hero-pills">
+          <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/><path d="M6 11v1a6 6 0 0 0 12 0v-1M12 18v3"/></svg>AI Symptom Analysis</div>
+          <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 12h4l2 6 4-12 2 6h6"/></svg>Bio-Kit Vitals Monitoring</div>
+          <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>24/7 AI Chatbot</div>
+          <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Nationwide Coverage</div>
+          <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2v20M5 9l7-7 7 7"/></svg>One-Tap SOS</div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-decor"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span>●●●●  100%</span></div>
+            <div class="phone-head">
+              <div class="mini-logo">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="20" y="14" width="8" height="20" rx="2" fill="#fff"/><rect x="14" y="20" width="20" height="8" rx="2" fill="#fff"/></svg>
+              </div>
+              <div class="name">BIO ROXION</div>
+            </div>
+            <div class="phone-card">
+              <div class="label">AI Symptom Analysis</div>
+              <div class="title">Check symptoms, get instant insight</div>
+              <div class="btn">Start Analysis →</div>
+            </div>
+            <div class="grid2">
+              <div class="tile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0c5132" stroke-width="2"><path d="M3 12h4l2 6 4-12 2 6h6"/></svg>
+                <div class="t">Bio-Kit</div><div class="s">Health monitor</div>
+              </div>
+              <div class="tile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0c5132" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h.5M14.5 10h.01M9 15c.7.7 2 1 3 1s2.3-.3 3-1"/></svg>
+                <div class="t">AI Chatbot</div><div class="s">Ask anything</div>
+              </div>
+              <div class="tile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0c5132" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>
+                <div class="t">Doctor Finder</div><div class="s">By district</div>
+              </div>
+              <div class="tile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0c5132" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+                <div class="t">Hospitals</div><div class="s">Beds &amp; ICU</div>
+              </div>
+            </div>
+            <div class="vitals">
+              <div class="v"><b>98%</b><span>SpO₂</span></div>
+              <div class="v"><b>72</b><span>BPM</span></div>
+              <div class="v"><b>36.6°</b><span>TEMP</span></div>
+              <div class="v"><b>120/80</b><span>BP</span></div>
+            </div>
+            <div class="navbar">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#5b6f64" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Home</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#5b6f64" stroke-width="2"><path d="M9 17V9h6v8M4 21h16"/></svg>Reports</div>
+              <div class="sos">SOS</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#5b6f64" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h.5M14.5 10h.01"/></svg>Chat</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#5b6f64" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>Profile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-bar">
+      <div class="mark">"</div>
+      <div>BioRoxion combines symptom analysis, IoT-based health monitoring, doctor &amp; hospital discovery, ambulance support, and SOS services into one integrated healthcare solution for every Bangladeshi.</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What's inside</div>
+        <h2>10 features built for real life in Bangladesh</h2>
+      </div>
+      <div class="count">From first symptom to follow-up care — every step of the journey, in one app.</div>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="num">01</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="9" height="15" rx="2"/><path d="M9 3v15M15 8h3a2 2 0 0 1 2 2v8"/></svg></div>
+        <h3>Onboarding &amp; Secure Login</h3>
+        <ul>
+          <li>Guided welcome &amp; feature tour</li>
+          <li>Simple sign-up and sign-in</li>
+          <li>Built for first-time digital users</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Eases first-time users with limited digital literacy into confident, everyday use.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">02</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/><path d="M6 11v1a6 6 0 0 0 12 0v-1M12 18v3"/></svg></div>
+        <h3>AI Symptom Analysis</h3>
+        <ul>
+          <li>Select symptoms in seconds</li>
+          <li>Get possible conditions &amp; risk level</li>
+          <li>Specialist &amp; urgency guidance</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Guides rural patients to the right care first, cutting unnecessary hospital trips.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">03</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 6 4-12 2 6h6"/></svg></div>
+        <h3>Bio-Kit: IoT Health Monitor</h3>
+        <ul>
+          <li>Heart rate &amp; SpO₂</li>
+          <li>Body temperature</li>
+          <li>Blood pressure tracking</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Lets people with chronic conditions track vitals from home, reducing repeat visits.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">04</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.5M14.5 10h.01M9 15c.7.7 2 1 3 1s2.3-.3 3-1"/></svg></div>
+        <h3>AI Health Chatbot</h3>
+        <ul>
+          <li>24/7 instant answers</li>
+          <li>Symptom &amp; condition questions</li>
+          <li>Lifestyle &amp; prevention tips</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Fills the gap when a doctor isn't reachable — especially at night or in remote areas.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">05</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg></div>
+        <h3>Doctor Finder</h3>
+        <ul>
+          <li>Filter by district &amp; specialty</li>
+          <li>Compare consultation fees</li>
+          <li>Book appointments in-app</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Connects patients outside Dhaka to specialists they'd otherwise struggle to find.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">06</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Hospital Finder</h3>
+        <ul>
+          <li>Govt &amp; private hospitals</li>
+          <li>ICU &amp; bed availability</li>
+          <li>Departments &amp; contact info</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Helps patients reach the right facility fast — vital in an emergency.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">07</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13v-5l-3-4H3v9z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="15.5" cy="17.5" r="1.5"/></svg></div>
+        <h3>Ambulance Finder</h3>
+        <ul>
+          <li>District-based directory</li>
+          <li>Emergency contact numbers</li>
+          <li>Call directly from the app</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Closes the gap for those who don't know how to reach emergency transport.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">08</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9l7-7 7 7"/></svg></div>
+        <h3>SOS Emergency System</h3>
+        <ul>
+          <li>One-tap emergency alert</li>
+          <li>Notify trusted contacts</li>
+          <li>Locate nearby facilities</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Shaves critical minutes off response time during a heart attack or stroke.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">09</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V9h6v8M4 21h16M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16"/></svg></div>
+        <h3>Digital Health Reports</h3>
+        <ul>
+          <li>AI analysis results</li>
+          <li>Vitals &amp; medical history</li>
+          <li>Access anytime, anywhere</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Replaces easily-lost paper records with a reliable digital history for better diagnosis.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="num">10</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9c.18-.59.06-1.27-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06c.55.39 1.23.51 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09c0 .69.39 1.32 1 1.51.59.18 1.27.06 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.39.55-.51 1.23-.33 1.82V9c.2.61.83 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.69 0-1.32.39-1.51 1z"/></svg></div>
+        <h3>Profile &amp; Settings</h3>
+        <ul>
+          <li>Bangla / English language</li>
+          <li>Dark &amp; light mode</li>
+          <li>Notifications &amp; account security</li>
+        </ul>
+        <div class="why"><b>Why it matters</b>Bangla support and simple controls make the platform usable for elderly users too.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TECH + IMPACT STRIP -->
+  <section class="strip">
+    <div class="strip-grid">
+      <div>
+        <h4>Technology that cares</h4>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg>
+            <div class="t">Progressive Web App</div>
+            <div class="s">No Play Store install, minimal storage use</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+            <div class="t">Offline Support</div>
+            <div class="s">Works reliably on weak internet connections</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div class="t">64 Districts Covered</div>
+            <div class="s">Nationwide reach, not just major cities</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg>
+            <div class="t">Mobile-First Design</div>
+            <div class="s">Built for smartphones, the primary device</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg>
+            <div class="t">Secure &amp; Private</div>
+            <div class="s">Encrypted health data, end to end</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <div class="t">Dark &amp; Light Mode</div>
+            <div class="s">Eye comfort and battery savings</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/><path d="M6 11v1a6 6 0 0 0 12 0v-1M12 18v3"/></svg>
+            <div class="t">AI Integration</div>
+            <div class="s">Faster, smarter healthcare guidance</div>
+          </div>
+          <div class="tech-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 6 4-12 2 6h6"/></svg>
+            <div class="t">IoT Connectivity</div>
+            <div class="s">Real-time remote vitals monitoring</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>64</b><span>Districts</span></div>
+          <div class="stat"><b>10</b><span>Core features</span></div>
+          <div class="stat"><b>24/7</b><span>AI support</span></div>
+          <div class="stat"><b>2</b><span>Languages — বাংলা / EN</span></div>
+        </div>
+      </div>
+      <div>
+        <h4>National impact</h4>
+        <div class="impact-list">
+          <div class="impact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Improves healthcare access for rural &amp; urban communities alike</div>
+          <div class="impact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Reduces unnecessary hospital visits and out-of-pocket costs</div>
+          <div class="impact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Supports earlier diagnosis and timely treatment</div>
+          <div class="impact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Strengthens emergency response with SOS &amp; ambulance access</div>
+          <div class="impact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Promotes a healthier, better-connected Bangladesh</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section class="footer">
+    <div class="footer-left">
+      <h3>BioRoxion is more than an app — it's a movement.</h3>
+      <p>An AI- and IoT-powered healthcare ecosystem built for Bangladesh: from symptom check to specialist visit, home monitoring to emergency response, all in one place. <br>www.bioroxion.com</p>
+    </div>
+    <div class="footer-right">
+      <div class="qr"><img src="assets/qr.png" alt="Download QR code"></div>
+      <div class="footer-cta">
+        <div class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><path d="M12 2v14M5 11l7 7 7-7M5 21h14"/></svg>
+          Download Android APK
+        </div>
+        <div class="meta">Scan the QR code to install</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tagline-strip">
+    Stay Healthy. Stay Safe. Stay Connected. <span>— Care Today, Healthy Tomorrow</span>
+  </div>
+
+</div>
+</body>
+</html>
